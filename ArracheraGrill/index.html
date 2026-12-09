@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="Arrachera's Grill. Cortes, especialidades y sabor a la parrilla.">
+
+  <title>Arrachera's Grill | Restaurante</title>
+
+  <link rel="stylesheet" href="./styles.css?v=5">
+  <script src="./script.js?v=5" defer></script>
+</head>
+
+<body>
+
+  <!-- =========================
+       NAVEGACIÓN
+  ========================== -->
+
+  <header class="header">
+
+    <a href="#inicio" class="logo" aria-label="Arrachera's Grill, inicio">
+      <span class="logo-symbol">AG</span>
+
+      <span class="logo-name">
+        ARRACHERA'S
+        <small>GRILL</small>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Abrir navegación"
+      aria-expanded="false"
+      aria-controls="navigation"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="navigation" id="navigation" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#menu">Menú</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#sucursales">Sucursales</a>
+      <a href="#menu" class="nav-button">
+        Descubrir menú <span>↗</span>
+      </a>
+    </nav>
+
+  </header>
+
+
+  <main>
+
+    <!-- =========================
+         PORTADA
+    ========================== -->
+
+    <section class="hero" id="inicio">
+
+      <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2000&q=85"
+        alt="Carne preparada a la parrilla"
+        fetchpriority="high"
+      >
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content reveal">
+
+        <span class="eyebrow">
+          <span class="eyebrow-line"></span>
+          EL PLACER DE LA PARRILLA
+        </span>
+
+        <h1>
+          <span class="text-line">El sabor que</span>
+          <span class="text-line">nace del <em>fuego.</em></span>
+        </h1>
+
+        <p>
+          Cortes, especialidades y momentos
+          que merecen disfrutarse sin prisa.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#menu" class="button button-primary">
+            Explorar menú <span>↗</span>
+          </a>
+
+          <a href="#sucursales" class="hero-secondary">
+            Encuéntranos <span>↗</span>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-footer">
+        <span>ARRACHERA'S GRILL</span>
+        <span>BUEN SABOR, BUENA VIDA</span>
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         INTRODUCCIÓN
+    ========================== -->
+
+    <section class="intro section-container" id="nosotros">
+
+      <div class="intro-label reveal">
+        <span>01</span>
+        UNA EXPERIENCIA A LA PARRILLA
+      </div>
+
+      <div class="intro-layout">
+
+        <h2 class="reveal">
+          <span class="text-line">Sabor</span>
+          <span class="text-line">a <em>otro nivel.</em></span>
+        </h2>
+
+        <div class="intro-text reveal">
+          <p>
+            Un lugar familiar donde disfrutar de cortes,
+            especialidades y momentos que merecen
+            ser compartidos.
+          </p>
+
+          <a href="#menu" class="text-link">
+            Conoce nuestros platillos <span>↗</span>
+          </a>
+        </div>
+
+      </div>
+
+      <img
+        class="intro-image reveal"
+        src="./grillafuera.jpg"
+        alt="Exterior de Arrachera's Grill"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </section>
+
+
+    <!-- =========================
+         MENÚ
+    ========================== -->
+
+    <section class="menu-section" id="menu">
+
+      <div class="section-container">
+
+        <div class="menu-heading reveal">
+
+          <div>
+            <span class="eyebrow dark-eyebrow">
+              <span class="eyebrow-line"></span>
+              SELECCIÓN DE LA CASA
+            </span>
+
+            <h2>
+              <span class="text-line">Nuestro</span>
+              <span class="text-line"><em>menú.</em></span>
+            </h2>
+          </div>
+
+          <p>
+            Una selección de nuestros platillos
+            favoritos para abrir el apetito.
+          </p>
+
+        </div>
+
+
+        <!-- BUSCADOR Y FILTROS -->
+
+        <div class="menu-controls reveal">
+
+          <div class="filters" role="group" aria-label="Filtrar platillos">
+
+            <button
+              class="filter active"
+              type="button"
+              data-filter="todos"
+              aria-pressed="true"
+            >
+              Todos
+            </button>
+
+            <button
+              class="filter"
+              type="button"
+              data-filter="parrilla"
+              aria-pressed="false"
+            >
+              Parrilla
+            </button>
+
+            <button
+              class="filter"
+              type="button"
+              data-filter="especialidades"
+              aria-pressed="false"
+            >
+              Especialidades
+            </button>
+
+            <button
+              class="filter"
+              type="button"
+              data-filter="antojitos"
+              aria-pressed="false"
+            >
+              Antojitos
+            </button>
+
+          </div>
+
+          <label class="search-box">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <path d="m15.5 15.5 5 5"></path>
+            </svg>
+
+            <input
+              id="menu-search"
+              type="search"
+              placeholder="Buscar platillo..."
+              autocomplete="off"
+            >
+
+          </label>
+
+        </div>
+
+
+        <!-- TARJETAS DE PLATILLOS -->
+
+        <div class="menu-grid" id="menu-grid">
+
+
+          <!-- 01 ARRACHERA -->
+
+          <article
+            class="dish-card reveal"
+            data-category="parrilla"
+            data-search="arrachera marinada carne parrilla"
+          >
+
+            <div class="dish-image">
+
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Skirt_steak_grilled_arrachera_style.jpg?width=1200"
+                alt="Arrachera marinada a la parrilla"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <span class="dish-number">01 / PARRILLA</span>
+
+            </div>
+
+            <div class="dish-content">
+
+              <div class="dish-title">
+                <h3>Arrachera marinada</h3>
+                <span class="price">$130</span>
+              </div>
+
+              <p>
+                Acompañada de jugo de carne o sopa de tortilla,
+                frijoles, guacamole, papas y ensalada.
+              </p>
+
+              <div class="dish-bottom">
+                <span>CLÁSICO DE LA CASA</span>
+                <span>MXN</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- 02 PRIME RIB -->
+
+          <article
+            class="dish-card reveal"
+            data-category="parrilla"
+            data-search="prime rib corte carne 450 gramos"
+          >
+
+            <div class="dish-image">
+
+              <img
+                src="https://itsonly.recipes/images/recipeimages/traditional-roast-prime-rib.webp"
+                alt="Prime Rib de res"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <span class="dish-number">02 / CORTE ESPECIAL</span>
+
+            </div>
+
+            <div class="dish-content">
+
+              <div class="dish-title">
+                <h3>Prime Rib</h3>
+                <span class="price">$155</span>
+              </div>
+
+              <p>
+                Corte de 450 gramos, acompañado de sopa
+                de tortilla, frijoles, papas y ensalada.
+              </p>
+
+              <div class="dish-bottom">
+                <span>450 GRAMOS</span>
+                <span>MXN</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- 03 COSTILLAS BBQ -->
+
+          <article
+            class="dish-card reveal"
+            data-category="parrilla"
+            data-search="costillas bbq barbecue carne"
+          >
+
+            <div class="dish-image">
+
+              <img
+                src="https://thespiceway.com/cdn/shop/files/BBQ_Ribs.jpg?v=1716402991"
+                alt="Costillas de carne con salsa BBQ"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <span class="dish-number">03 / PARRILLA</span>
+
+            </div>
+
+            <div class="dish-content">
+
+              <div class="dish-title">
+                <h3>Costillas a la BBQ</h3>
+                <span class="price">$155</span>
+              </div>
+
+              <p>
+                Costillas con salsa BBQ, acompañadas de
+                sopa de tortilla, frijoles, papas y ensalada.
+              </p>
+
+              <div class="dish-bottom">
+                <span>FAVORITAS DE LA CASA</span>
+                <span>MXN</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- 04 PECHUGA PARMESANA -->
+
+          <article
+            class="dish-card reveal"
+            data-category="especialidades"
+            data-search="pechuga parmesana pollo queso spaghetti"
+          >
+
+            <div class="dish-image">
+
+              <img
+                src="https://popmenucloud.com/cdn-cgi/image/width%3D1920%2Cheight%3D1920%2Cformat%3Dauto%2Cfit%3Dscale-down/nyszoxkp/2d40018d-b071-452d-b1d3-913de4ec3772.jpg"
+                alt="Pechuga de pollo a la parmesana"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <span class="dish-number">04 / ESPECIALIDADES</span>
+
+            </div>
+
+            <div class="dish-content">
+
+              <div class="dish-title">
+                <h3>Pechuga parmesana</h3>
+                <span class="price">$155</span>
+              </div>
+
+              <p>
+                Pechuga a la parmesana acompañada de
+                sopa de tortilla, frijoles, ensalada y spaghetti.
+              </p>
+
+              <div class="dish-bottom">
+                <span>ESPECIALIDAD</span>
+                <span>MXN</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- 05 HAMBURGUESA -->
+
+          <article
+            class="dish-card reveal"
+            data-category="antojitos"
+            data-search="hamburguesa arrachera carne papas"
+          >
+
+            <div class="dish-image">
+
+              <img
+                src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/quesadilla_burger.jpg"
+                alt="Hamburguesa de carne"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <span class="dish-number">05 / ANTOJITOS</span>
+
+            </div>
+
+            <div class="dish-content">
+
+              <div class="dish-title">
+                <h3>Hamburguesa de arrachera</h3>
+                <span class="price">$95</span>
+              </div>
+
+              <p>
+                Hamburguesa de arrachera servida con papas.
+                Una opción clásica para cualquier momento.
+              </p>
+
+              <div class="dish-bottom">
+                <span>ANTOJITO DE LA CASA</span>
+                <span>MXN</span>
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+
+        <div class="empty-message" id="empty-message" hidden>
+          No encontramos platillos con esa búsqueda.
+        </div>
+
+
+        <div class="menu-disclaimer">
+          <span>ARRACHERA'S GRILL</span>
+          <span>PRECIOS EN PESOS MEXICANOS</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         FRASE CENTRAL
+    ========================== -->
+
+    <section class="statement">
+
+      <div class="statement-content reveal">
+
+        <span class="statement-mark">“</span>
+
+        <h2>
+          <span class="text-line">El buen sabor</span>
+          <span class="text-line"><em>siempre reúne.</em></span>
+        </h2>
+
+        <p>
+          BUEN CORTE · BUENA COMPAÑÍA · BUEN MOMENTO
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         SUCURSAL
+    ========================== -->
+
+    <section class="branches section-container" id="sucursales">
+
+      <div class="menu-heading reveal">
+
+        <div>
+          <span class="eyebrow dark-eyebrow">
+            <span class="eyebrow-line"></span>
+            AQUÍ NOS VEMOS
+          </span>
+
+          <h2>
+            <span class="text-line">Encuéntranos.</span>
+          </h2>
+        </div>
+
+        <p>
+          Estamos listos para recibirte.
+          Encuentra nuestra sucursal.
+        </p>
+
+      </div>
+
+
+      <div class="branch-grid">
+
+        <article class="branch-card branch-dark reveal">
+
+          <span>01 / SUCURSAL DOCTORES</span>
+
+          <h3 class="text-line">Estamos aquí.</h3>
+
+          <p>
+            C. Rafael Lucio 102-1, Doctores, Cuauhtémoc<br>
+            06720 Ciudad de México, CDMX
+          </p>
+
+          <a href="tel:+52555786743" class="branch-phone">
+            55 5578 6743
+          </a>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=C+Rafael+Lucio+102-1+Colonia+Doctores+Cuauhtemoc+CDMX"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-link"
+          >
+            Cómo llegar ↗
+          </a>
+
+        </article>
+
+
+        <img
+          class="branch-image reveal"
+          src="./arracheraadentro.jpg"
+          alt="Interior de Arrachera's Grill"
+          loading="lazy"
+          decoding="async"
+        >
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer class="footer">
+
+    <div class="footer-main">
+
+      <a href="#inicio" class="logo footer-logo">
+
+        <span class="logo-symbol">AG</span>
+
+        <span class="logo-name">
+          ARRACHERA'S
+          <small>GRILL</small>
+        </span>
+
+      </a>
+
+      <p>
+        El placer de reunirse alrededor de una buena parrilla.
+      </p>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <span>
+        © <span id="year"></span> Arrachera's Grill
+      </span>
+
+      <a href="#inicio">Volver arriba ↑</a>
+
+      <span>HECHO PARA DISFRUTARSE</span>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
